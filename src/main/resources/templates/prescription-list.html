@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách đơn thuốc</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body class="container mt-4">
+
+<h2>Danh sách đơn thuốc</h2>
+
+<form th:action="@{/prescriptions/search}" method="get" class="form-inline mb-3">
+    <input type="text" name="patientId" class="form-control mr-2" placeholder="Nhập mã bệnh nhân">
+    <button class="btn btn-primary">Tìm</button>
+</form>
+
+<a th:href="@{/prescriptions/add}" class="btn btn-success mb-3">+ Thêm đơn thuốc</a>
+
+<table class="table table-bordered">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Mã bệnh nhân</th>
+        <th>Chi tiết thuốc</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="p : ${list}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.patientId}"></td>
+
+        <td>
+            <ul>
+                <li th:each="d : ${p.details}">
+                    <span th:text="${d.medicineName}"></span>
+                    -
+                    <span th:text="${d.quantity}"></span>
+                </li>
+            </ul>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

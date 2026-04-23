@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm đơn thuốc</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body class="container mt-4">
+
+<h2>Thêm đơn thuốc</h2>
+<div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+<form th:action="@{/prescriptions/add}" method="post" th:object="${prescription}">
+
+    <div class="form-group">
+        <label>Mã bệnh nhân</label>
+        <input type="text" th:field="*{patientId}" class="form-control" required>
+    </div>
+
+    <h4>Chi tiết thuốc</h4>
+
+    <table class="table table-bordered" id="detailTable">
+        <thead>
+        <tr>
+            <th>Tên thuốc</th>
+            <th>Số lượng</th>
+            <th>Xóa</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>
+                <input type="text" name="details[0].medicineName" class="form-control" required>
+            </td>
+            <td>
+                <input type="number" name="details[0].quantity" class="form-control" min="0" required>
+            </td>
+            <td>
+                <button type="button" class="btn btn-danger" onclick="removeRow(this)">X</button>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <button type="button" class="btn btn-secondary mb-3" onclick="addRow()">+ Thêm thuốc</button>
+
+    <br>
+
+    <button class="btn btn-success">Lưu</button>
+    <a th:href="@{/prescriptions}" class="btn btn-secondary">Quay lại</a>
+
+</form>
+
+<script>
+    let index = 1;
+
+    function addRow() {
+        let table = document.getElementById("detailTable").getElementsByTagName('tbody')[0];
+
+        let row = table.insertRow();
+
+        row.innerHTML = `
+            <td><input type="text" name="details[${index}].medicineName" class="form-control" required></td>
+            <td><input type="number" name="details[${index}].quantity" class="form-control" min="0" required></td>
+            <td><button type="button" class="btn btn-danger" onclick="removeRow(this)">X</button></td>
+        `;
+
+        index++;
+    }
+
+    function removeRow(btn) {
+        btn.closest("tr").remove();
+    }
+</script>
+
+</body>
+</html>
